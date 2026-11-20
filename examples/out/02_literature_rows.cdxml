@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd" >
+<CDXML
+ CreationProgram="cdxkit 0.9.0"
+ Name="02_literature_rows"
+ BoundingBox="3 2.72 465 146.18"
+ WindowPosition="0 0"
+ WindowSize="0 0"
+ FractionalWidths="yes"
+ InterpretChemically="yes"
+ ShowAtomQuery="yes"
+ ShowAtomStereo="no"
+ ShowAtomEnhancedStereo="yes"
+ ShowAtomNumber="no"
+ ShowResidueID="no"
+ ShowBondQuery="yes"
+ ShowBondRxn="yes"
+ ShowBondStereo="no"
+ ShowTerminalCarbonLabels="no"
+ ShowNonTerminalCarbonLabels="no"
+ HideImplicitHydrogens="no"
+ LabelFont="3"
+ LabelSize="10"
+ LabelFace="96"
+ CaptionFont="3"
+ CaptionSize="10"
+ HashSpacing="2.5"
+ MarginWidth="1.6"
+ LineWidth="0.6"
+ BoldWidth="2"
+ BondLength="14.4"
+ BondSpacing="18"
+ ChainAngle="120"
+ LabelJustification="Auto"
+ CaptionJustification="Left"
+ AminoAcidTermini="HOH"
+ ShowSequenceTermini="yes"
+ ShowSequenceBonds="yes"
+ ShowSequenceUnlinkedBranches="no"
+ ResidueWrapCount="40"
+ ResidueBlockCount="10"
+ ResidueZigZag="yes"
+ NumberResidueBlocks="no"
+ PrintMargins="36 36 36 36"
+ color="0"
+ bgcolor="1"
+><colortable>
+<color r="1" g="1" b="1"/>
+<color r="0" g="0" b="0"/>
+<color r="1" g="0" b="0"/>
+<color r="1" g="1" b="0"/>
+<color r="0" g="1" b="0"/>
+<color r="0" g="1" b="1"/>
+<color r="0" g="0" b="1"/>
+<color r="1" g="0" b="1"/>
+<color r="0.4745" g="0.4745" b="0.4745"/>
+<color r="0.6902" g="0" b="0.1647"/>
+<color r="0.1098" g="0.1569" b="0.6"/>
+<color r="0.851" g="0.902" b="0.949"/>
+<color r="0.7059" g="0.7059" b="0.7059"/>
+<color r="0.9569" g="0.8549" b="0.8745"/>
+<color r="0.8471" g="0.8627" b="0.949"/>
+<color r="0.9098" g="0.9098" b="0.9098"/>
+<color r="0.0039" g="0.0980" b="0.5765"/>
+<color r="0.5804" g="0.0667" b="0.0000"/>
+</colortable><fonttable>
+<font id="3" charset="iso-8859-1" name="Arial"/>
+</fonttable><page id="183" BoundingBox="0 0 540 719.75" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="1">
+<fragment id="101" BoundingBox="119.31 17.96 185.19 64.4" Z="23">
+<n id="102" p="119.31 37.57" Z="1" AS="N"/>
+<n id="103" p="133.58 35.66" Z="2" AS="N"/>
+<n id="104" p="142.37 47.06" Z="3" AS="N"/>
+<n id="105" p="136.89 60.38" Z="4" Element="8" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="133 64.28" BoundingBox="133 56.99 140.78 64.4" LabelJustification="Left" LabelAlignment="Left"><s font="3" size="10" color="0" face="96">O</s></t></n>
+<n id="106" p="156.64 45.15" Z="5" AS="N"/>
+<n id="107" p="162.12 31.83" Z="6" AS="N"/>
+<n id="108" p="176.4 29.92" Z="7" AS="N"/>
+<n id="109" p="185.19 41.32" Z="8" AS="N"/>
+<n id="110" p="179.71 54.64" Z="9" AS="N"/>
+<n id="111" p="165.44 56.55" Z="10" AS="N"/>
+<n id="112" p="133.58 21.26" Z="11" Element="1" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="129.97 25.16" BoundingBox="129.97 17.96 137.19 25.16" LabelJustification="Left" LabelAlignment="Left"><s font="3" size="10" color="11" face="96">H</s></t></n>
+<b id="113" Z="12" B="102" E="103" BS="N"/>
+<b id="114" Z="13" B="103" E="104" BS="N"/>
+<b id="115" Z="14" B="104" E="105" Order="2" BS="N"/>
+<b id="116" Z="15" B="104" E="106" BS="N"/>
+<b id="117" Z="16" B="106" E="107" Order="2" BS="N"/>
+<b id="118" Z="17" B="107" E="108" BS="N"/>
+<b id="119" Z="18" B="108" E="109" Order="2" BS="N"/>
+<b id="120" Z="19" B="109" E="110" BS="N"/>
+<b id="121" Z="20" B="110" E="111" Order="2" BS="N"/>
+<b id="122" Z="21" B="111" E="106" BS="N"/>
+<b id="123" Z="22" B="103" E="112" color="11" BS="N"/>
+</fragment>
+<fragment id="124" BoundingBox="273.83 28.73 349.09 65.59" Z="44">
+<n id="125" p="339.71 36.38" Z="24" AS="N"/>
+<n id="126" p="325.44 34.47" Z="25" AS="N"/>
+<n id="127" p="316.65 45.87" Z="26" AS="N"/>
+<n id="128" p="322.13 59.19" Z="27" NodeType="Unspecified" NeedsClean="yes" AS="N"><t p="318.24 63.09" BoundingBox="318.24 55.8 349.09 65.59" LabelJustification="Left" LabelAlignment="Left"><s font="3" size="10" color="0" face="96">OBBu</s><s font="3" size="10" color="0" face="32">2</s></t></n>
+<n id="129" p="302.38 43.96" Z="28" AS="N"/>
+<n id="130" p="296.9 30.64" Z="29" AS="N"/>
+<n id="131" p="282.62 28.73" Z="30" AS="N"/>
+<n id="132" p="273.83 40.14" Z="31" AS="N"/>
+<n id="133" p="279.31 53.45" Z="32" AS="N"/>
+<n id="134" p="293.58 55.36" Z="33" AS="N"/>
+<b id="135" Z="34" B="125" E="126" BS="N"/>
+<b id="136" Z="35" B="126" E="127" Order="2" BS="N"/>
+<b id="137" Z="36" B="127" E="128" BS="N"/>
+<b id="138" Z="37" B="127" E="129" BS="N"/>
+<b id="139" Z="38" B="129" E="130" Order="2" BS="N"/>
+<b id="140" Z="39" B="130" E="131" BS="N"/>
+<b id="141" Z="40" B="131" E="132" Order="2" BS="N"/>
+<b id="142" Z="41" B="132" E="133" BS="N"/>
+<b id="143" Z="42" B="133" E="134" Order="2" BS="N"/>
+<b id="144" Z="43" B="134" E="129" BS="N"/>
+</fragment>
+<fragment id="145" BoundingBox="134.71 93.59 183.21 141.77" Z="57">
+<n id="146" p="145.2 120.45" Z="45" AS="N"/>
+<n id="147" p="158.45 114.81" Z="46" AS="N"/>
+<n id="148" p="169.96 123.47" Z="47" AS="N"/>
+<n id="149" p="183.21 117.83" Z="48" AS="N"/>
+<n id="150" p="143.6 98.31" Z="49" NodeType="Unspecified" NeedsClean="yes" AS="N"><t p="150.76 102.21" BoundingBox="134.71 93.59 150.76 104.19" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="0" face="96">Fp</s><s font="3" size="10" color="0" face="64">+</s></t></n>
+<n id="151" p="151.83 117.63" Z="50" NodeType="MultiAttachment" Attachments="146 147" AS="N"/>
+<n id="152" p="169.96 137.87" Z="51" Element="1" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="166.35 141.77" BoundingBox="166.35 134.57 173.57 141.77" LabelJustification="Left" LabelAlignment="Left"><s font="3" size="10" color="11" face="96">H</s></t></n>
+<b id="153" Z="52" B="146" E="147" Order="2" BS="N"/>
+<b id="154" Z="53" B="147" E="148" BS="N"/>
+<b id="155" Z="54" B="148" E="149" BS="N"/>
+<b id="156" Z="55" B="151" E="150" Display="Dash" BS="N"/>
+<b id="157" Z="56" B="148" E="152" color="11" BS="N"/>
+</fragment>
+<fragment id="158" BoundingBox="266.39 112.59 325.16 125.68" Z="67">
+<n id="159" p="275.28 119.79" Z="58" NodeType="Unspecified" NeedsClean="yes" AS="N"><t p="278.06 123.69" BoundingBox="266.39 116.49 278.06 125.68" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="0" face="96">Fp</s></t></n>
+<n id="160" p="287.75 112.59" Z="59" AS="N"/>
+<n id="161" p="300.22 119.79" Z="60" AS="N"/>
+<n id="162" p="312.69 112.59" Z="61" AS="N"/>
+<n id="163" p="325.16 119.79" Z="62" AS="N"/>
+<b id="164" Z="63" B="159" E="160" BS="N"/>
+<b id="165" Z="64" B="160" E="161" BS="N"/>
+<b id="166" Z="65" B="161" E="162" Order="2" BS="N"/>
+<b id="167" Z="66" B="162" E="163" BS="N"/>
+</fragment>
+<t id="168" p="6 10" BoundingBox="6 2.8 137.72 12.1" Z="68" LineHeight="auto"><s font="3" size="10" color="0" face="1">Mukaiyama and Inoue, 1976</s></t>
+<t id="169" p="145.36 10" BoundingBox="145.36 2.72 212.07 10.12" Z="69" LineHeight="auto"><s font="3" size="10" color="12" face="2">soft enolization</s></t>
+<graphic id="170" SupersededBy="171" BoundingBox="261.83 47.16 197.19 47.16" Z="70" GraphicType="Line" ArrowType="FullHead" HeadSize="1000"/>
+<arrow id="171" BoundingBox="194.19 44.16 264.83 50.16" Z="70" FillType="None" ArrowheadHead="Full" ArrowheadType="Solid" HeadSize="1000" ArrowheadCenterSize="875" ArrowheadWidth="250" Head3D="261.83 47.16 0" Tail3D="197.19 47.16 0" Center3D="197.19 47.16 0" MajorAxisEnd3D="261.83 47.16 0" MinorAxisEnd3D="197.19 111.8 0"/>
+<t id="172" p="229.51 43.16" BoundingBox="205.19 35.87 254.17 45.66" Z="71" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="10" color="0" face="2">n</s><s font="3" size="10" color="0">-Bu</s><s font="3" size="10" color="0" face="32">2</s><s font="3" size="10" color="0">BOTf</s></t>
+<t id="173" p="229.51 58.66" BoundingBox="211.31 51.46 247.71 61.16" Z="72" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="10" color="0" face="2">i</s><s font="3" size="10" color="0">-Pr</s><s font="3" size="10" color="0" face="32">2</s><s font="3" size="10" color="0">NEt</s></t>
+<graphic id="174" SupersededBy="175" BoundingBox="462 70.59 6 70.59" Z="73" color="14" LineWidth="1.2" GraphicType="Line" ArrowType="NoHead" HeadSize="1000"/>
+<arrow id="175" BoundingBox="3 67.59 465 73.59" Z="73" color="14" LineWidth="1.2" FillType="None" ArrowheadType="Solid" HeadSize="1000" ArrowheadCenterSize="875" ArrowheadWidth="250" Head3D="462 70.59 0" Tail3D="6 70.59 0" Center3D="6 70.59 0" MajorAxisEnd3D="462 70.59 0" MinorAxisEnd3D="6 526.59 0"/>
+<t id="176" p="6 85.59" BoundingBox="6 78.39 88.25 87.19" Z="74" LineHeight="auto"><s font="3" size="10" color="0" face="1">Rosenblum, 1975</s></t>
+<t id="177" p="95.95 85.59" BoundingBox="95.95 78.39 207.15 87.58" Z="75" LineHeight="auto"><s font="3" size="10" color="12" face="2">π-complex deprotonation</s></t>
+<graphic id="178" SupersededBy="179" BoundingBox="255.21 119.14 195.21 119.14" Z="76" GraphicType="Line" ArrowType="FullHead" HeadSize="1000"/>
+<arrow id="179" BoundingBox="192.21 116.14 258.21 122.14" Z="76" FillType="None" ArrowheadHead="Full" ArrowheadType="Solid" HeadSize="1000" ArrowheadCenterSize="875" ArrowheadWidth="250" Head3D="255.21 119.14 0" Tail3D="195.21 119.14 0" Center3D="195.21 119.14 0" MajorAxisEnd3D="255.21 119.14 0" MinorAxisEnd3D="195.21 179.14 0"/>
+<t id="180" p="225.21 115.14" BoundingBox="214.79 107.94 235.63 117.73" Z="77" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="10" color="0">Et</s><s font="3" size="10" color="0" face="32">3</s><s font="3" size="10" color="0">N</s></t>
+<t id="181" p="225.21 130.64" BoundingBox="209.09 123.36 241.32 133.14" Z="78" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="10" color="0">CH</s><s font="3" size="10" color="0" face="32">2</s><s font="3" size="10" color="0">Cl</s><s font="3" size="10" color="0" face="32">2</s></t>
+<t id="182" p="296.19 143.68" BoundingBox="259.51 136.4 332.86 146.18" Z="79" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="10" color="0">Fp = CpFe(CO)</s><s font="3" size="10" color="0" face="32">2</s></t>
+</page></CDXML>

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdxkit"
+version = "0.9.0"
+description = "Draw chemistry figures in Python and get editable ChemDraw CDXML plus a matching PNG"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ruiqi Ding" }]
+requires-python = ">=3.8"
+dependencies = ["numpy", "matplotlib", "rdkit"]
+keywords = ["chemistry", "ChemDraw", "CDXML", "reaction scheme", "catalytic cycle", "energy profile", "RDKit"]
+
+[project.urls]
+Homepage = "https://github.com/Ruiqi-Ding-chem/chemdraw-figure-kit"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[tool.setuptools]
+packages = ["cdxkit"]

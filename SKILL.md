@@ -43,6 +43,10 @@ see how a figure is built.
    - bond from the left → start with the bonded atom, e.g. `Fe(CO)<sub>2</sub>Cp*`;
    - bond from above or below → start with the bonded atom and left-align it, e.g.
      `('OBBu<sub>2</sub>', 'left')`.
+
+   Write labels as they should appear. In the CDXML, cdxkit stores a label that sits left of
+   its bond in ChemDraw's typed order (`TIPSO` is stored as `OTIPS`), because ChemDraw reads
+   labels that way when it opens or saves a file. Do not reverse labels yourself.
 4. **Look at it.** Always render the PNG and view it before showing it to the user. Check
    for: reversed or misplaced labels, overlapping text, arrows that do not reach, crowded
    conditions, rows that are not centred, empty space on one side.
@@ -226,8 +230,10 @@ be regenerated after the user's comments.
 - The PNG is cdxkit's own rendering, made to match ChemDraw; ChemDraw's own rendering can
   differ slightly (label clipping, double-bond offsets, kerning). Use `cdxkit.chemdraw` to get
   a ChemDraw-rendered PNG when exact appearance matters.
-- Abbreviation labels (`[Fe]`, `TIPSO`) are written as uninterpreted labels; ChemDraw may mark
-  them as uninterpreted. Generic labels (`R`, `Ar`, `X`, `E`) are fine.
+- Labels ChemDraw knows (`TIPSO`, `MeO2C`, `BocHN`) are read by ChemDraw as chemistry. Labels
+  that cdxkit cannot split into units the way ChemDraw does (primes such as `Ar′`, `[Fe]`,
+  `Bpin`, formulas such as `C5H11`, unknown abbreviations) are stored as shown and marked
+  `LabelDisplay="Right"`, so ChemDraw draws them as written but may mark them as uninterpreted.
 - Reactions are drawn as graphics, not as ChemDraw reaction objects.
 - Molecules do not avoid each other automatically; positions come from your coordinates
   (use the returned boxes). Only `EnergyProfile.structure` searches for a free place.

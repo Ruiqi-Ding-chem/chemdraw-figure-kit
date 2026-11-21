@@ -25,7 +25,7 @@ from xml.sax.saxutils import escape as _xesc, quoteattr as _qattr
 
 import numpy as np
 
-__version__ = '0.9.0'
+__version__ = '0.9.1'
 
 # colour name -> (rgb, CDXML colour index). Index 0/1 are ChemDraw's black/white, the
 # colortable entries start at 2 (8 standard entries -> 2..9), our extra entries 10..14.
@@ -240,6 +240,97 @@ def formula_runs(runs):
             out.append((ch, frozenset(f)))
             prev = ch
     return _merge(out)
+
+
+# ----------------------------------------------------------------------------
+# label text order in the CDXML
+#
+# ChemDraw stores an atom label in typed order, attached atom first ("OTBDPS"), and draws a
+# label that lies left of its bond with the units reversed ("TBDPSO"). It parses every label
+# again when it opens a file, so a label stored as shown ("TBDPSO") comes out reversed
+# ("OTBDPS"). cdxkit lays labels out as shown; typed_order() turns a right-justified label
+# back into typed order, splitting it into units the way ChemDraw does. When the split is not
+# certain (unknown abbreviations, primes, brackets, formulas such as C5H11), the label is stored
+# as shown with LabelDisplay="Right", which tells ChemDraw to draw it exactly as stored.
+# ----------------------------------------------------------------------------
+# multi-capital abbreviations that ChemDraw 23 reads as one unit (checked by opening and saving
+# test files in ChemDraw; a name not listed here falls back to LabelDisplay="Right")
+_UNIT_CAPS = ('TBDPS', 'TBDMS', 'TIPS', 'TBS', 'TMS', 'TES', 'PMB', 'MOM', 'SEM', 'THP')
+# Capital + lowercase abbreviations read as one unit (elements are units too)
+_UNIT_WORDS = {'Me', 'Et', 'Pr', 'Bu', 'Ph', 'Bn', 'Bz', 'Ac', 'Ts', 'Ms', 'Tf', 'Piv', 'Boc', 'Cbz',
+               'Cy', 'Mes', 'Ar', 'R', 'X', 'L'}
+_UNIT_PREFIX = re.compile(r'(?:sec|tert|[nitsc])-')
+
+
+def _label_units(chars):
+    """[(ch, face)] as shown -> list of units (each a list of (ch, face)), or None if unsure."""
+    text = ''.join(c for c, _ in chars)
+    n = len(text)
+    units, prefix, i = [], [], 0
+    while i < n:
+        ch, f = chars[i]
+        script = f & 96 in (32, 64)                    # explicit sub/superscript
+        count = ch.isdigit() and f & 96 == 96          # digit in formula face -> subscript
+        charge = ch in '+-−' and i == n - 1            # trailing charge
+        if script or count or charge or ch in '′″':
+            if not units or prefix or ch in '′″':
+                return None                           # ChemDraw splits primes off: not safe
+            units[-1].append(chars[i])
+            i += 1
+            continue
+        m = _UNIT_PREFIX.match(text, i)
+        if m and m.end() < n and text[m.end()].isupper():
+            prefix = list(chars[i:m.end()])
+            i = m.end()
+            continue
+        if ch == '(':
+            j = text.find(')', i)
+            if j < 0:
+                return None
+            unit = list(chars[i:j + 1])
+            i = j + 1
+        elif ch.isupper():
+            cap = next((u for u in _UNIT_CAPS if text.startswith(u, i)
+                        and not text[i + len(u):i + len(u) + 1].islower()), None)
+            if cap:
+                j = i + len(cap)
+            else:
+                j = i + 1
+                while j < n and text[j].islower() and chars[j][1] & 96 == chars[i][1] & 96:
+                    j += 1
+                word = text[i:j]
+                if word not in _UNIT_WORDS and word not in _ptable():
+                    return None
+            unit = list(chars[i:j])
+            i = j
+        else:
+            return None
+        units.append(prefix + unit)
+        prefix = []
+    if prefix or not units:
+        return None
+    # a molecular formula (C5H11, C6F5 ...) is one unit for ChemDraw, so it is never reversed
+    u0 = ''.join(c for c, _ in units[0])
+    if len(units) > 1 and u0[-1].isdigit() and _UNIT_PREFIX.sub('', u0).rstrip('0123456789') == 'C':
+        return None
+    return units
+
+
+def typed_order(cdx):
+    """runs [(text, face)] of a right-justified label as shown -> the same runs in ChemDraw's
+    typed order ('TBDPSO' -> 'OTBDPS', 't-BuO2S' -> 'SO2t-Bu'), or None when the label cannot
+    be split into units with certainty."""
+    chars = [(c, f) for t, f in cdx for c in t]
+    units = _label_units(chars)
+    if units is None:
+        return None
+    out = []
+    for c, f in (x for u in reversed(units) for x in u):
+        if out and out[-1][1] == f:
+            out[-1] = (out[-1][0] + c, f)
+        else:
+            out.append((c, f))
+    return out
 
 
 def _face(fl, label=False):
@@ -773,14 +864,15 @@ class Scene:
                 just = 'center'          # e.g. a Pd with four ligands: bonds meet the middle of "Pd"
             else:
                 just = 'right' if (h and v[0] > 0.15) else 'left'
+        cdx = [(sym + htxt + chg, 96)]   # typed order in the CDXML; ChemDraw shows "HO" left of a bond
         if just == 'right' and h:
             runs = hrun + [(sym, frozenset())] + crun
-            cdx = [(htxt + sym + chg, 96)]
+            if chg:                      # typed N, superscript +, H3 -> ChemDraw shows H3N+
+                cdx = [(sym, 96), (chg, 64), (htxt, 96)]
             k = len(htxt)
             anchor = (k, k + 1)
         else:
             runs = [(sym, frozenset())] + hrun + crun
-            cdx = [(sym + htxt + chg, 96)]
             anchor = (0, 1)
             if just == 'center':
                 anchor = (0, len(sym))
@@ -1375,6 +1467,18 @@ class Scene:
                         attrs += [('Charge', a.charge)]
                     if i in labels:
                         attrs += [('NeedsClean', 'yes')]
+                if i in labels:
+                    cdx_runs = labels[i].cdx
+                    if a.label is not None and labels[i].just == 'right':
+                        typed = typed_order(cdx_runs)
+                        if typed is None:
+                            attrs += [('LabelDisplay', 'Right')]   # stored as shown, drawn as stored
+                        else:
+                            cdx_runs = typed
+                    elif labels[i].just == 'center' and not _is_dot(a):
+                        # without this ChemDraw re-lays out a centred label between two bonds
+                        # (OTf becomes O with Tf stacked above it)
+                        attrs += [('LabelDisplay', 'Center')]
                 if not _is_dot(a):
                     attrs += [('AS', 'N')]
                 s = '<n ' + ' '.join('%s=%s' % (k, _qattr(str(v))) for k, v in attrs)
@@ -1392,7 +1496,7 @@ class Scene:
                         tattrs.append(('Justification', J))
                     tattrs.append(('LabelAlignment', J))
                     sx = ''.join('<s font="3" size="%s" color="%d" face="%d">%s</s>'
-                                 % (f2(st['LabelSize']), _cidx(a.color), face, _xesc(txt)) for txt, face in pl.cdx if txt)
+                                 % (f2(st['LabelSize']), _cidx(a.color), face, _xesc(txt)) for txt, face in cdx_runs if txt)
                     s += '>' + inner + '<t ' + ' '.join('%s=%s' % (k, _qattr(str(v))) for k, v in tattrs) + '>' + sx + '</t></n>'
                 else:
                     s += '/>'

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd" >
 <CDXML
- CreationProgram="cdxkit 0.9.0"
+ CreationProgram="cdxkit 0.9.1"
  Name="03_catalytic_cycle"
  BoundingBox="63.8 52.23 329.4 230.37"
  WindowPosition="0 0"
@@ -73,7 +73,7 @@
 <n id="105" p="207.2 68" Z="4" AS="N"/>
 <n id="106" p="171.2 80.47" Z="5" NodeType="GenericNickname" NumHydrogens="0" GenericNickname="R1" NeedsClean="yes" AS="N"><t p="178.98 84.37" BoundingBox="167.59 74.78 178.98 84.37" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="0" face="96">R</s><s font="3" size="10" color="0" face="64">1</s></t></n>
 <n id="107" p="171.2 55.53" Z="6" Element="1" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="167.59 59.43" BoundingBox="167.59 52.23 174.81 59.43" LabelJustification="Left" LabelAlignment="Left"><s font="3" size="10" color="11" face="96">H</s></t></n>
-<n id="108" p="200 89" Z="7" NodeType="Unspecified" NeedsClean="yes" AS="N"><t p="200 92.9" BoundingBox="190.87 84.28 209.13 94.89" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">[M]</s><s font="3" size="10" color="0" face="64">+</s></t></n>
+<n id="108" p="200 89" Z="7" NodeType="Unspecified" NeedsClean="yes" LabelDisplay="Center" AS="N"><t p="200 92.9" BoundingBox="190.87 84.28 209.13 94.89" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">[M]</s><s font="3" size="10" color="0" face="64">+</s></t></n>
 <n id="109" p="200 68" Z="8" NodeType="MultiAttachment" Attachments="104 105" AS="N"/>
 <b id="110" Z="9" B="103" E="104" BS="N"/>
 <b id="111" Z="10" B="104" E="105" Order="3" BS="N"/>
@@ -101,8 +101,8 @@
 <n id="137" p="192.8 214" Z="35" AS="N"/>
 <n id="138" p="207.2 214" Z="36" AS="N"/>
 <n id="139" p="171.2 201.53" Z="37" NodeType="GenericNickname" NumHydrogens="0" GenericNickname="R1" NeedsClean="yes" AS="N"><t p="178.98 205.43" BoundingBox="167.59 195.84 178.98 205.43" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="0" face="96">R</s><s font="3" size="10" color="0" face="64">1</s></t></n>
-<n id="140" p="171.2 226.47" Z="38" NodeType="GenericNickname" NumHydrogens="0" GenericNickname="E" NeedsClean="yes" AS="N"><t p="174.53 230.37" BoundingBox="167.87 223.17 174.53 230.37" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="12" face="96">E</s></t></n>
-<n id="141" p="200 193" Z="39" NodeType="Unspecified" NeedsClean="yes" AS="N"><t p="200 196.9" BoundingBox="190.87 188.28 209.13 198.89" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">[M]</s><s font="3" size="10" color="0" face="64">+</s></t></n>
+<n id="140" p="171.2 226.47" Z="38" NodeType="GenericNickname" NumHydrogens="0" GenericNickname="E" NeedsClean="yes" LabelDisplay="Right" AS="N"><t p="174.53 230.37" BoundingBox="167.87 223.17 174.53 230.37" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="12" face="96">E</s></t></n>
+<n id="141" p="200 193" Z="39" NodeType="Unspecified" NeedsClean="yes" LabelDisplay="Center" AS="N"><t p="200 196.9" BoundingBox="190.87 188.28 209.13 198.89" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">[M]</s><s font="3" size="10" color="0" face="64">+</s></t></n>
 <n id="142" p="200 214" Z="40" NodeType="MultiAttachment" Attachments="137 138" AS="N"/>
 <b id="143" Z="41" B="136" E="137" BS="N"/>
 <b id="144" Z="42" B="137" E="138" Order="3" BS="N"/>

@@ -147,13 +147,100 @@ def test_load_energies(tmp_path):
     assert e2['TS1'] is None and e2['B1'] == -2.9
 
 
+def _skip(msg):
+    try:
+        import pytest
+    except ImportError:
+        print('  skipped:', msg)
+        return
+    pytest.skip(msg)
+
+
+def _shown(markup):
+    from cdxkit.core import _face, parse_markup, typed_order
+    r = typed_order([(t, _face(f, label=True)) for t, f in parse_markup(markup)])
+    return None if r is None else ''.join(t for t, _ in r)
+
+
+def _label_sheet():
+    """labels left of their bond (stored in typed order or marked LabelDisplay="Right"),
+    element labels with H, and centred labels between two bonds."""
+    from cdxkit import Scene
+    s = Scene()
+    labs = ['TBDPSO', '<i>t</i>-BuO<sub>2</sub>S', 'R<sub>2</sub>N', 'H<sub>2</sub>C', 'HO', 'MeO<sub>2</sub>C',
+            'BocHN', '(dpms)Pt', 'Ph<sub>3</sub>Si', 'Me<sub>3</sub>N<sup>+</sup>', 'L<sub>n</sub>Pd',
+            'PAHN', 'Ar′', 'C<sub>5</sub>H<sub>11</sub>', 'Bpin', '[Fe]']
+    for k, lab in enumerate(labs):
+        x, y = 40 + (k % 4) * 100, 20 + (k // 4) * 30
+        p = s.add_atom_label(x, y, lab)
+        s.add_bond(p, (x + 12.47, y - 7.2))
+        s.add_bond((x + 12.47, y - 7.2), (x + 24.94, y))
+    for k, sm in enumerate(['OCCC', 'NCCC', '[NH3+]CCC']):
+        s.add_smiles(sm, 60 + k * 100, 150, flip=True)
+    for k, lab in enumerate(['OTf', 'NHTs', 'AcO']):
+        x = 60 + k * 100
+        p = s.add_atom_label(x, 185, lab, align='center')
+        s.add_bond((x - 20, 185), p)
+        s.add_bond(p, (x + 20, 185))
+    return s
+
+
+def test_label_typed_order(tmp_path):
+    import re
+    cases = {'TBDPSO': 'OTBDPS', '<i>t</i>-BuO<sub>2</sub>S': 'SO2t-Bu', 'H<sub>2</sub>C': 'CH2',
+             'HO': 'OH', 'R<sub>2</sub>N': 'NR2', 'MeO<sub>2</sub>C': 'CO2Me', '(dpms)Pt': 'Pt(dpms)',
+             'BocHN': 'NHBoc', 'Ph<sub>3</sub>Si': 'SiPh3', 'Me<sub>3</sub>N<sup>+</sup>': 'N+Me3',
+             '(<i>i</i>-Pr)<sub>2</sub>N': 'N(i-Pr)2', 'Boc': 'Boc', '<i>t</i>-Bu': 't-Bu'}
+    for shown, typed in cases.items():
+        assert _shown(shown) == typed, (shown, _shown(shown))
+    for shown in ['PAHN', 'Ar′', "R'O", 'C<sub>5</sub>H<sub>11</sub>', '<i>n</i>-C<sub>5</sub>H<sub>11</sub>',
+                  'Bpin', 'pinB', '[Fe]', 'DMBO']:
+        assert _shown(shown) is None, shown
+    L.save(_label_sheet(), str(tmp_path / 'labels'), quiet=True)
+    x = (tmp_path / 'labels.cdxml').read_text(encoding='utf-8')
+    assert '>OTBDPS</s>' in x and 'TBDPSO' not in x
+    assert re.search(r'LabelDisplay="Right"[^>]*><t [^>]*><s [^>]*>PAHN</s>', x)
+    assert re.search(r'NumHydrogens="1"[^>]*><t [^>]*LabelJustification="Right"[^>]*><s [^>]*>OH</s>', x)
+    assert re.search(r'>N</s><s [^>]*face="64">\+</s><s [^>]*>H3</s>', x)          # shown H3N+
+    assert len(re.findall(r'LabelDisplay="Center"', x)) == 3
+
+
+def test_chemdraw_keeps_labels(tmp_path):
+    """Opt-in (set CDXKIT_CHEMDRAW=1; Windows with ChemDraw, closed). ChemDraw must draw every label
+    the same when it opens the file, after it has saved and reopened it, and as in a reference copy
+    where every label left of its bond is stored as shown with LabelDisplay="Right" (drawn literally)."""
+    if os.environ.get('CDXKIT_CHEMDRAW') != '1':
+        return _skip('set CDXKIT_CHEMDRAW=1 to run the ChemDraw round trip')
+    from matplotlib.image import imread
+    import numpy as np
+    from cdxkit import chemdraw, core
+    if os.name != 'nt' or chemdraw.chemdraw_running():
+        return _skip('needs Windows with ChemDraw installed and closed')
+    new, ref = str(tmp_path / 'new'), str(tmp_path / 'ref')
+    L.save(_label_sheet(), new, quiet=True)
+    keep = core.typed_order
+    core.typed_order = lambda cdx: None
+    try:
+        L.save(_label_sheet(), ref, quiet=True)
+    finally:
+        core.typed_order = keep
+    pngs = []
+    for b in (new, ref):
+        chemdraw.export(b + '.cdxml', [b + '_open.png', b + '_saved.cdxml'])
+        chemdraw.export(b + '_saved.cdxml', [b + '_reopen.png'])
+        pngs += [b + '_open.png', b + '_reopen.png']
+    imgs = [imread(p) for p in pngs]
+    for p, im in zip(pngs[1:], imgs[1:]):
+        assert im.shape == imgs[0].shape and np.array_equal(im, imgs[0]), p
+
+
 if __name__ == '__main__':
     import pathlib
     import tempfile
     for fn in (test_examples, test_register_color, test_fmt_energy, test_energy_check_catches_a_changed_value,
                test_bonds_mode_and_branching, test_shared_label_must_have_one_energy,
                test_converging_branches_and_benchmark_pair, test_short_dashed_bond_warns,
-               test_chair_and_boat, test_load_energies):
+               test_chair_and_boat, test_load_energies, test_label_typed_order, test_chemdraw_keeps_labels):
         with tempfile.TemporaryDirectory() as d:
             fn(pathlib.Path(d))
         print(fn.__name__, 'ok')

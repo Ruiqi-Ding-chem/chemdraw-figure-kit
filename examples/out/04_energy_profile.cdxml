@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd" >
 <CDXML
- CreationProgram="cdxkit 0.9.0"
+ CreationProgram="cdxkit 0.9.1"
  Name="04_energy_profile"
  BoundingBox="-15 -174.24 723 180.38"
  WindowPosition="0 0"
@@ -67,7 +67,7 @@
 <font id="3" charset="iso-8859-1" name="Arial"/>
 </fonttable><page id="230" BoundingBox="0 0 1080 719.75" HeaderPosition="36" FooterPosition="36" PrintTrimMarks="yes" HeightPages="1" WidthPages="2">
 <fragment id="101" BoundingBox="109.36 -174.24 158.84 -123.37" Z="13">
-<n id="102" p="130.33 -137.77" Z="1" Element="29" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="130.33 -133.87" BoundingBox="123.93 -141.15 136.72 -133.75" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">Cu</s></t></n>
+<n id="102" p="130.33 -137.77" Z="1" Element="29" NumHydrogens="0" NeedsClean="yes" LabelDisplay="Center" AS="N"><t p="130.33 -133.87" BoundingBox="123.93 -141.15 136.72 -133.75" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">Cu</s></t></n>
 <n id="103" p="151.33 -137.77" Z="2" Element="1" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="147.71 -133.87" BoundingBox="147.71 -141.07 154.94 -133.87" LabelJustification="Left" LabelAlignment="Left"><s font="3" size="10" color="0" face="96">H</s></t></n>
 <n id="104" p="133.63 -158.47" Z="3" AS="N"/>
 <n id="105" p="148.03 -158.47" Z="4" AS="N"/>
@@ -81,7 +81,7 @@
 <b id="113" Z="12" B="102" E="107" color="10" BS="N"/>
 </fragment>
 <fragment id="114" BoundingBox="211.64 92.31 282.16 110.09" Z="23">
-<n id="115" p="235.42 95.69" Z="14" Element="29" NumHydrogens="0" NeedsClean="yes" AS="N"><t p="235.42 99.59" BoundingBox="229.03 92.31 241.81 99.71" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">Cu</s></t></n>
+<n id="115" p="235.42 95.69" Z="14" Element="29" NumHydrogens="0" NeedsClean="yes" LabelDisplay="Center" AS="N"><t p="235.42 99.59" BoundingBox="229.03 92.31 241.81 99.71" LabelJustification="Center" Justification="Center" LabelAlignment="Center"><s font="3" size="10" color="0" face="96">Cu</s></t></n>
 <n id="116" p="214.42 95.69" Z="15" NodeType="GenericNickname" NumHydrogens="0" GenericNickname="L" NeedsClean="yes" AS="N"><t p="217.2 99.59" BoundingBox="211.64 92.39 217.2 99.59" LabelJustification="Right" Justification="Right" LabelAlignment="Right"><s font="3" size="10" color="0" face="96">L</s></t></n>
 <n id="117" p="253.6 106.19" Z="16" AS="N"/>
 <n id="118" p="266.08 98.99" Z="17" AS="N"/>

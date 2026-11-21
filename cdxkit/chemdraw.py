@@ -19,7 +19,7 @@ _PS = r'''
 $ErrorActionPreference = 'Stop'
 $src = $args[0]
 $outs = $args[1..($args.Count - 1)]
-$before = @(Get-Process ChemDraw* -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+$before = @(Get-Process ChemDraw* -ErrorAction SilentlyContinue | Where-Object { $_.Threads.Count -gt 0 } | ForEach-Object { $_.Id })
 $app = $null
 foreach ($prog in @('ChemDraw_x64.Application', 'ChemDraw.Application')) {
   try { $app = New-Object -ComObject $prog; break } catch {}
@@ -37,10 +37,13 @@ try {
 
 
 def chemdraw_running():
+    """True if a live ChemDraw process exists. A process that has already exited but is still
+    listed (no threads left, e.g. after a killed automation script) does not count."""
     if os.name != 'nt':
         return False
     r = subprocess.run(['powershell', '-NoProfile', '-Command',
-                        "@(Get-Process ChemDraw* -ErrorAction SilentlyContinue).Count"],
+                        "@(Get-Process ChemDraw* -ErrorAction SilentlyContinue | "
+                        "Where-Object { $_.Threads.Count -gt 0 }).Count"],
                        capture_output=True, text=True)
     try:
         return int(r.stdout.strip() or 0) > 0

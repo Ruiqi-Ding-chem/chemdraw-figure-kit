@@ -200,14 +200,21 @@ The tests do the following:
 - read the energy-profile example back for bar heights and values;
 - check energy rounding (half away from zero, never "−0.0") and CSV reading;
 - check that one label given two energies is rejected;
-- check that a value changed in the file is caught by the read-back.
+- check that a value changed in the file is caught by the read-back;
+- check that labels left of their bond are stored in ChemDraw's typed order.
+
+With ChemDraw installed (Windows), `CDXKIT_CHEMDRAW=1 python tests/test_examples.py` also lets
+ChemDraw open, save and reopen a sheet of labels, and requires the same picture each time.
 
 ## Limitations
 
 - The PNG is cdxkit's own rendering, made to match ChemDraw. Label clipping, double-bond
   offsets and kerning differ slightly from ChemDraw's output (compare the gallery above).
-- Abbreviations such as `[Fe]` or `TIPSO` are written as uninterpreted labels. Generic labels
-  (`R`, `Ar`, `X`, `E`) are fine.
+- Labels are written as they should appear (`TIPSO` left of its bond). In the CDXML they are
+  stored in ChemDraw's typed order (`OTIPS`), so ChemDraw shows the same label when it opens
+  the file and after it saves it. Labels cdxkit cannot split into units the way ChemDraw does
+  (`Ar′`, `[Fe]`, `Bpin`, `C5H11`, unknown abbreviations) are stored as shown and marked to be
+  drawn as stored; ChemDraw may mark these as uninterpreted.
 - Reactions are drawn as graphics, not ChemDraw reaction objects. Molecules do not avoid each
   other automatically; only structures on an energy profile look for a free place.
 - Not drawn: radical dots, orbitals, perspective rings with gaps at crossing bonds, insets at a

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cdxkit"
-version = "0.9.0"
+version = "0.9.1"
 description = "Draw chemistry figures in Python and get editable ChemDraw CDXML plus a matching PNG"
 readme = "README.md"
 license = { text = "MIT" }

@@ -1,6 +1,6 @@
 ---
 name: chemdraw-figures
-description: Draw chemistry figures (reaction schemes, rows of literature reactions, catalytic cycles, metal–π complexes, reaction energy profiles from DFT energies, transition-state structures) as editable ChemDraw CDXML plus a PNG, using the cdxkit Python library in this folder. Use when the user asks to draw, redraw or tidy a ChemDraw figure, scheme, catalytic cycle or energy profile (also in Chinese, e.g. "画 ChemDraw 图", "画个催化循环", "画能量图", "照第 1 章那种风格画", "按刘组规范画"). Styles are optional: use a style from styles/ only when the user names it; if no style is named, ask once which style to use before drawing.
+description: Draw chemistry figures (reaction schemes, rows of literature reactions, catalytic cycles, metal–π complexes, reaction energy profiles from DFT energies, transition-state structures) as editable ChemDraw CDXML plus a PNG, using the cdxkit Python library in this folder. Use when the user asks to draw, redraw or tidy a ChemDraw figure, scheme, catalytic cycle or energy profile (also in Chinese, e.g. "画 ChemDraw 图", "画个催化循环", "画能量图", "照第 1 章那种风格画", "按计算化学风格画"). Styles are optional: use a style from styles/ only when the user names it; if no style is named, ask once which style to use before drawing.
 ---
 
 # ChemDraw figures with cdxkit
@@ -21,11 +21,12 @@ see how a figure is built.
   - `acs-plain`: ChemDraw's ACS Document 1996 defaults, black only (`styles/acs-plain.md`);
   - `literature-rows`: one literature reaction per row, a few colours with fixed meanings,
     curved in/out arrows on cycles (`styles/literature-rows.md`);
-  - `liu-group`: computational figures, i.e. energy profiles, transition states and
-    intermediates, following the Liu group SOPs (`styles/liu-group.md`; also "刘组风格");
+  - `comp-chem`: computational figures, i.e. energy profiles, transition states and
+    intermediates (`styles/comp-chem.md`; also "计算化学风格");
+  - any other style file in `styles/` (for example a group's own house style), by its name;
   - match a figure or spec the user provides.
   Do not apply colours or layout conventions from a style the user did not choose. For an
-  energy profile with no style named, offer liu-group first: it is the only style with rules
+  energy profile with no style named, offer comp-chem first: it is the only style with rules
   for profiles.
 
 ## 2. Rules that hold in every style
@@ -110,7 +111,7 @@ left without bonds. Text accepts `<sub> <sup> <i> <b>`, `\n`, and HTML entities
 | energy profile | see "Energy profiles" below |
 | text | `s.add_text(x, y, text, align=, valign='baseline'|'center', color=, size=)` → ink box; `L.caption_under(s, box, text, dy=)`, `L.plus(s, x, y)`, `L.text_lines(...)`, `L.text_width(text)`, `L.wrap(text, width)` |
 | boxes | `L.fill_box(s, box_or_Mark, pad=4, fill='fill')` (tile behind a structure), `s.add_rect(x, y, w, h, fill=, dashed=, rounded=)`, `L.label_box(s, x_right, y_base, text, fill)`, `s.add_bracket(...)`, `L.via_bracket(s, box)` |
-| colours | palette names `red navy grey fill rule redfill navyfill greyfill darkblue darkred` (`grey` = #797979, `darkblue` #011993 and `darkred` #941100 are the liu-group pathway colours); more with `register_color('teal', '#13786F')` |
+| colours | palette names `red navy grey fill rule redfill navyfill greyfill darkblue darkred` (`grey` = #797979, `darkblue` #011993 and `darkred` #941100 are the comp-chem pathway colours); more with `register_color('teal', '#13786F')` |
 | one row per reaction | `L.RowFigure(width=468, title_position='top'|'left', row_gap=10, rule_color='rule'|None, tag_color=).row(title, draw_fn, tag=, align='center'|'left')` then `.build()`. Each `draw_fn(part)` draws in its own scene at any coordinates; the row is measured, centred and merged in. Titles are bold 10 pt, tags italic. For acs-plain use `rule_color=None`. |
 | combine pieces | `L.merge(s, part, dx, dy)` copies scene `part` into `s` |
 | catalytic cycle | see "Catalytic cycles" below |
@@ -159,7 +160,7 @@ cyc.label(26, 'deprotonation', dist=8, color='navy')   # step name inside, next 
 ```python
 from cdxkit.energy import EnergyProfile, load_energies, common_sides
 E = load_energies('energies.csv', column='M06/def2-TZVP')   # {label: kcal/mol}, see below
-ep = EnergyProfile(energies=E)                  # liu-group defaults; bars='bonds' optional
+ep = EnergyProfile(energies=E)                  # comp-chem defaults; bars='bonds' optional
 ep.path(['1', 'TS1', ('2', None, dict(add='R<sub>2</sub>C=O')), '3', 'TS3a',
          ('4a', None, dict(add='R<sub>3</sub>SiH', remove='LCuH')), ('5a', None, dict(shift=25))])
 ep.path(['3', 'TS3b', '4b'])                    # starts at a known label = branches there
@@ -219,7 +220,7 @@ ep.save('out/profile')                          # .cdxml + .png + checks + table
   profiles, then call `common_sides(ep1, ep2, ...)` before saving them, so that every figure
   mirrors the same points. Their heights still differ with the energies.
 - cdxkit draws new profiles. To put new numbers into a hand-finished ChemDraw profile, edit
-  that file instead of redrawing it (see styles/liu-group.md).
+  that file instead of redrawing it (see styles/comp-chem.md).
 
 Workflow that works well: write one small script per figure, one function per row or panel;
 render; look at the PNG; adjust coordinates; repeat. Keep the script with the figure so it can

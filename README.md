@@ -14,6 +14,7 @@ and stay editable in ChemDraw.
 | ![rows](examples/out/02_literature_rows.png) | ![rows in ChemDraw](examples/out/chemdraw/02_literature_rows_chemdraw.png) |
 | ![cycle](examples/out/03_catalytic_cycle.png) | ![cycle in ChemDraw](examples/out/chemdraw/03_catalytic_cycle_chemdraw.png) |
 | ![energy profile](examples/out/04_energy_profile.png) | ![energy profile in ChemDraw](examples/out/chemdraw/04_energy_profile_chemdraw.png) |
+| ![transition states](examples/out/05_transition_states.png) | ![transition states in ChemDraw](examples/out/chemdraw/05_transition_states_chemdraw.png) |
 
 ## Why
 
@@ -60,8 +61,8 @@ as a short script:
   - checks: the energies are read from a CSV table, written back out of the CDXML and compared,
     and overlaps are reported.
 - Three style guides (`styles/`): plain ACS; *literature-rows* for thesis or review
-  background figures; and *liu-group* for computational figures, i.e. energy profiles and TS
-  structures, following the Liu group's figure SOPs.
+  background figures; and *comp-chem* for computational figures, i.e. energy profiles and TS
+  structures.
 
 ## Install
 
@@ -113,7 +114,7 @@ ep.structure('TS1', draw_ts1)                   # your drawing function, placed 
 ep.save('out/profile')
 ```
 
-The layout follows the group SOP described in [`styles/liu-group.md`](styles/liu-group.md):
+The layout follows [`styles/comp-chem.md`](styles/comp-chem.md):
 - Format: one column (4.5 in) up to 5 structures, two columns (10 in) for 6–10. Bars are
   0.6 in.
 - Labels: one-decimal values with a true minus sign above each bar, and bold compound numbers
@@ -161,7 +162,7 @@ and it only quits a ChemDraw instance it started itself.
 
 Then ask Claude Code for a figure, e.g. *"redraw this scheme in ChemDraw"*, *"draw the
 catalytic cycle in the literature-rows style"* or *"make the energy profile from energies.csv
-in the liu-group style"*. The skill (`SKILL.md`) tells the assistant three things:
+in the comp-chem style"*. The skill (`SKILL.md`) tells the assistant three things:
 
 - **Choose a style first.** Use a style only when you name it; otherwise ask which one you
   want.
@@ -180,12 +181,11 @@ in the liu-group style"*. The skill (`SKILL.md`) tells the assistant three thing
   - A small palette where each colour has one meaning: removed H and new bond, labels,
     catalyst box, side paths.
   - Curved in/out arrows on catalytic cycles.
-- [`styles/liu-group.md`](styles/liu-group.md): computational figures, following the figure,
-  ChemDraw and reaction-energy-profile SOPs of the Liu group (Peng Liu, University of
-  Pittsburgh).
+- [`styles/comp-chem.md`](styles/comp-chem.md): computational figures (energy profiles,
+  transition states, intermediates).
   - Dashed bonds only for bonds forming or breaking in a TS; dative bonds in grey.
   - Energy profiles drawn to scale, with pathway colours by rank.
-  - Sizing for a single reduction of the whole figure in Word.
+  - Copy it under a new name to make your own group's house style.
 
 Add your own by writing a new `styles/<name>.md`.
 

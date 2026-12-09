@@ -161,7 +161,7 @@ def orient(smiles, i, j, target_deg, **kw):
 def eta2(s, metal_xy, a1, a2, color=None, style='dashed'):
     """metal-pi coordination line from a metal label to the midpoint of the a1=a2 bond
     (written as a ChemDraw multi-centre attachment in the CDXML). Dashed by default; the
-    liu-group style draws it as a plain grey line: eta2(..., style='solid', color='grey')."""
+    comp-chem style draws it as a plain grey line: eta2(..., style='solid', color='grey')."""
     return s.add_bond(metal_xy, mid(a1, a2), style=style, color=color)
 
 

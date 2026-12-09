@@ -25,7 +25,7 @@ from xml.sax.saxutils import escape as _xesc, quoteattr as _qattr
 
 import numpy as np
 
-__version__ = '0.9.1'
+__version__ = '0.9.2'
 
 # colour name -> (rgb, CDXML colour index). Index 0/1 are ChemDraw's black/white, the
 # colortable entries start at 2 (8 standard entries -> 2..9), our extra entries 10..14.

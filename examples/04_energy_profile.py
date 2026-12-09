@@ -1,6 +1,6 @@
-"""A reaction energy profile in the liu-group style: two competing pathways that branch from a
+"""A reaction energy profile in the comp-chem style: two competing pathways that branch from a
 shared intermediate, a reagent entering and a product leaving on the connectors, a scale break
-before the very exergonic last step, and structures drawn the liu-group way (forming/breaking
+before the very exergonic last step, and structures drawn the comp-chem way (forming/breaking
 bonds dashed in the TS, dative bonds grey, metal-ligand bonds longer). The energies and the
 chemistry are made up for the example; they are not from a calculation.
 

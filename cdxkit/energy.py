@@ -1,6 +1,6 @@
 """cdxkit.energy - reaction energy profiles as editable ChemDraw files.
 
-The defaults follow the Liu group's reaction-energy-profile rules (styles/liu-group.md):
+The defaults follow styles/comp-chem.md:
 10 kcal/mol = 1 in (7.2 pt per kcal/mol); bold bars 0.6 in (0.5 in for 10 structures) spread over
 4.5 in (one column, up to 5 structures) or 10 in (two columns, 6-10 structures); the value
 (one decimal, true minus sign) above each bar and the bold compound number below it; thin solid
